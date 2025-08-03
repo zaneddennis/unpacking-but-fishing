@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://c4u42in1ormkl"]
+
+[ext_resource type="PackedScene" uid="uid://bkp5gxfoltmt6" path="res://ActiveGame/Levels/level.tscn" id="1_0wdjv"]
+
+[node name="Chapter3" instance=ExtResource("1_0wdjv")]
+chapter = 3

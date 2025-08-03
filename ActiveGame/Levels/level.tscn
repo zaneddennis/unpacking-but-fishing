@@ -1,0 +1,99 @@
+[gd_scene load_steps=5 format=3 uid="uid://bkp5gxfoltmt6"]
+
+[ext_resource type="Script" uid="uid://djvibyddb411e" path="res://ActiveGame/Levels/level.gd" id="1_24ga0"]
+[ext_resource type="Texture2D" uid="uid://didtvc35fla67" path="res://ActiveGame/Levels/test_character.png" id="2_7ghbd"]
+[ext_resource type="Script" uid="uid://c8vas4hbk78op" path="res://ActiveGame/Levels/player.gd" id="3_3w5ji"]
+
+[sub_resource type="Curve2D" id="Curve2D_7ghbd"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, -1786, -103, 0, 0, 0, 0, -1338, -206, 0, 0, 0, 0, -868, -123, 0, 0, 0, 0, -681, -180, 0, 0, 0, 0, -358, -116, 0, 0, 0, 0, -50, -169, 0, 0, 0, 0, 294, -89, 0, 0, 0, 0, 528, -149, 0, 0, 0, 0, 763, -93, 0, 0, 0, 0, 1188, -164, 0, 0, 0, 0, 1511, -47, 0, 0, 0, 0, 1970, -132, 0, 0, 0, 0, 2280, -50, 0, 0, 0, 0, 2473, -89)
+}
+point_count = 14
+
+[node name="Level" type="Node2D"]
+script = ExtResource("1_24ga0")
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="MapButton" type="Button" parent="UI"]
+custom_minimum_size = Vector2(128, 128)
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -8.0
+offset_top = -8.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "Map"
+
+[node name="TackleButton" type="Button" parent="UI"]
+custom_minimum_size = Vector2(128, 128)
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -128.0
+offset_right = 128.0
+grow_vertical = 0
+text = "Tackle Box"
+
+[node name="Objectives" type="Panel" parent="UI"]
+custom_minimum_size = Vector2(512, 128)
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -40.0
+offset_bottom = 40.0
+grow_horizontal = 0
+
+[node name="CompleteButton" type="Button" parent="UI/Objectives"]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 64.0
+offset_bottom = 32.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "Complete Chapter"
+
+[node name="Content" type="Label" parent="."]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -82.0
+offset_top = -11.5
+offset_right = 82.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "Chapter X: main level"
+
+[node name="World" type="Node2D" parent="."]
+
+[node name="Water" type="Polygon2D" parent="World"]
+color = Color(0.25098, 0.321569, 0.45098, 1)
+polygon = PackedVector2Array(1600, 0, 1600, -1600, -1600, -1600, -1600, 0)
+
+[node name="Shore" type="Polygon2D" parent="World"]
+color = Color(0.505882, 0.580392, 0.278431, 1)
+polygon = PackedVector2Array(2591, 44, 2494, -125, 2285, -84, 1966, -167, 1523, -82, 1181, -201, 773, -130, 525, -185, 296, -126, -51, -199, -322, -144, -678, -218, -853, -162, -1334, -224, -1823, -128, -1946, 19)
+
+[node name="Player" type="Sprite2D" parent="World/Shore"]
+position = Vector2(0, -209)
+texture = ExtResource("2_7ghbd")
+script = ExtResource("3_3w5ji")
+
+[node name="Camera2D" type="Camera2D" parent="World/Shore/Player"]
+position = Vector2(0, -303)
+
+[node name="Shoreline" type="Path2D" parent="World/Shore"]
+curve = SubResource("Curve2D_7ghbd")
+
+[connection signal="pressed" from="UI/Objectives/CompleteButton" to="." method="_on_complete_button_pressed"]

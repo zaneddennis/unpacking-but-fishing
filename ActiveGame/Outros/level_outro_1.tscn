@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://cjps7t1mfr1vc"]
+
+[ext_resource type="PackedScene" uid="uid://nua5qdwq4alu" path="res://ActiveGame/Outros/level_outro.tscn" id="1_i4bvx"]
+
+[node name="LevelOutro1" instance=ExtResource("1_i4bvx")]
+chapter = 1

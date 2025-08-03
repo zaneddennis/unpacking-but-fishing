@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3 uid="uid://dqu114bkgw28h"]
+
+[ext_resource type="PackedScene" uid="uid://c0hgum82qi7kf" path="res://ActiveGame/Intros/level_intro.tscn" id="1_a7efn"]
+
+[node name="LevelIntro3" instance=ExtResource("1_a7efn")]
+chapter = 3
+
+[node name="Begin" parent="." index="0"]
+anchors_preset = 7
