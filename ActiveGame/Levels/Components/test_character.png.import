@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://didtvc35fla67"
-path="res://.godot/imported/test_character.png-cbeadda2c7bf4d1ed434fe8210cac957.ctex"
+path="res://.godot/imported/test_character.png-2e4266371e245582decaa79f7fd98d14.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://ActiveGame/Levels/test_character.png"
-dest_files=["res://.godot/imported/test_character.png-cbeadda2c7bf4d1ed434fe8210cac957.ctex"]
+source_file="res://ActiveGame/Levels/Components/test_character.png"
+dest_files=["res://.godot/imported/test_character.png-2e4266371e245582decaa79f7fd98d14.ctex"]
 
 [params]
 

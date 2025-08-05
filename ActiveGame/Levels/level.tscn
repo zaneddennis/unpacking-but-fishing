@@ -1,8 +1,11 @@
-[gd_scene load_steps=5 format=3 uid="uid://bkp5gxfoltmt6"]
+[gd_scene load_steps=8 format=3 uid="uid://bkp5gxfoltmt6"]
 
 [ext_resource type="Script" uid="uid://djvibyddb411e" path="res://ActiveGame/Levels/level.gd" id="1_24ga0"]
-[ext_resource type="Texture2D" uid="uid://didtvc35fla67" path="res://ActiveGame/Levels/test_character.png" id="2_7ghbd"]
-[ext_resource type="Script" uid="uid://c8vas4hbk78op" path="res://ActiveGame/Levels/player.gd" id="3_3w5ji"]
+[ext_resource type="Texture2D" uid="uid://didtvc35fla67" path="res://ActiveGame/Levels/Components/test_character.png" id="2_7ghbd"]
+[ext_resource type="Script" uid="uid://c8vas4hbk78op" path="res://ActiveGame/Levels/Components/player.gd" id="3_3w5ji"]
+[ext_resource type="Texture2D" uid="uid://2lh0mq6gcldv" path="res://ActiveGame/Levels/Components/test_rod.png" id="4_b1ll8"]
+[ext_resource type="Texture2D" uid="uid://cw6pfd6xxxd7a" path="res://ActiveGame/Levels/Components/bobber.png" id="5_mwekb"]
+[ext_resource type="Script" uid="uid://fern5516kltw" path="res://ActiveGame/Levels/Components/bait.gd" id="6_pwo0v"]
 
 [sub_resource type="Curve2D" id="Curve2D_7ghbd"]
 _data = {
@@ -12,21 +15,12 @@ point_count = 14
 
 [node name="Level" type="Node2D"]
 script = ExtResource("1_24ga0")
+shore_max_height = -256
+shore_min_height = -96
+shore_min_x = -512
+shore_max_x = 512
 
 [node name="UI" type="CanvasLayer" parent="."]
-
-[node name="MapButton" type="Button" parent="UI"]
-custom_minimum_size = Vector2(128, 128)
-anchors_preset = 3
-anchor_left = 1.0
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -8.0
-offset_top = -8.0
-grow_horizontal = 0
-grow_vertical = 0
-text = "Map"
 
 [node name="TackleButton" type="Button" parent="UI"]
 custom_minimum_size = Vector2(128, 128)
@@ -85,15 +79,59 @@ polygon = PackedVector2Array(1600, 0, 1600, -1600, -1600, -1600, -1600, 0)
 color = Color(0.505882, 0.580392, 0.278431, 1)
 polygon = PackedVector2Array(2591, 44, 2494, -125, 2285, -84, 1966, -167, 1523, -82, 1181, -201, 773, -130, 525, -185, 296, -126, -51, -199, -322, -144, -678, -218, -853, -162, -1334, -224, -1823, -128, -1946, 19)
 
-[node name="Player" type="Sprite2D" parent="World/Shore"]
-position = Vector2(0, -209)
+[node name="Player" type="Sprite2D" parent="World/Shore" node_paths=PackedStringArray("bait")]
+position = Vector2(53, -145)
 texture = ExtResource("2_7ghbd")
+offset = Vector2(0, -64)
 script = ExtResource("3_3w5ji")
+bait = NodePath("../../Bait")
 
-[node name="Camera2D" type="Camera2D" parent="World/Shore/Player"]
-position = Vector2(0, -303)
+[node name="Rod" type="Sprite2D" parent="World/Shore/Player"]
+position = Vector2(28, -64)
+texture = ExtResource("4_b1ll8")
+offset = Vector2(40, 4)
+
+[node name="RodEndMarker" type="Marker2D" parent="World/Shore/Player/Rod"]
+position = Vector2(88, 0)
+
+[node name="RodMarker" type="Marker2D" parent="World/Shore/Player"]
+position = Vector2(28, -64)
+
+[node name="PowerBar" type="ProgressBar" parent="World/Shore/Player"]
+visible = false
+custom_minimum_size = Vector2(256, 0)
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -192.0
+offset_top = -128.0
+offset_right = 64.0
+offset_bottom = -101.0
+grow_horizontal = 2
+grow_vertical = 0
+max_value = 1.0
+step = 0.0
+
+[node name="PlayerSilhouette" type="Sprite2D" parent="World/Shore"]
+visible = false
+self_modulate = Color(1, 1, 1, 0.392157)
+position = Vector2(338, -276)
+texture = ExtResource("2_7ghbd")
+offset = Vector2(0, -64)
 
 [node name="Shoreline" type="Path2D" parent="World/Shore"]
 curve = SubResource("Curve2D_7ghbd")
+
+[node name="Camera2D" type="Camera2D" parent="World"]
+position = Vector2(0, -512)
+
+[node name="Bait" type="CharacterBody2D" parent="World"]
+motion_mode = 1
+script = ExtResource("6_pwo0v")
+
+[node name="Sprite2D" type="Sprite2D" parent="World/Bait"]
+texture = ExtResource("5_mwekb")
 
 [connection signal="pressed" from="UI/Objectives/CompleteButton" to="." method="_on_complete_button_pressed"]
