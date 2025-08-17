@@ -1,11 +1,17 @@
-[gd_scene load_steps=8 format=3 uid="uid://bkp5gxfoltmt6"]
+[gd_scene load_steps=14 format=3 uid="uid://bkp5gxfoltmt6"]
 
 [ext_resource type="Script" uid="uid://djvibyddb411e" path="res://ActiveGame/Levels/level.gd" id="1_24ga0"]
 [ext_resource type="Texture2D" uid="uid://didtvc35fla67" path="res://ActiveGame/Levels/Components/test_character.png" id="2_7ghbd"]
+[ext_resource type="Script" uid="uid://qaybmevneuqn" path="res://ActiveGame/Levels/ui_manager.gd" id="2_k45wl"]
 [ext_resource type="Script" uid="uid://c8vas4hbk78op" path="res://ActiveGame/Levels/Components/player.gd" id="3_3w5ji"]
+[ext_resource type="PackedScene" uid="uid://dvibyxnnj8lsk" path="res://ActiveGame/Levels/Components/nest.tscn" id="3_rkp4k"]
 [ext_resource type="Texture2D" uid="uid://2lh0mq6gcldv" path="res://ActiveGame/Levels/Components/test_rod.png" id="4_b1ll8"]
+[ext_resource type="Resource" uid="uid://b54tietd6afiw" path="res://ActiveGame/Levels/Components/Data/Species/species_bluegill.tres" id="4_dj7fq"]
+[ext_resource type="Resource" uid="uid://bklx2jhw82jep" path="res://ActiveGame/Levels/Components/Data/Species/species_largemouth.tres" id="5_80omb"]
 [ext_resource type="Texture2D" uid="uid://cw6pfd6xxxd7a" path="res://ActiveGame/Levels/Components/bobber.png" id="5_mwekb"]
+[ext_resource type="Resource" uid="uid://cg5pw4jtfnjil" path="res://ActiveGame/Levels/Components/Data/Species/species_crappie.tres" id="6_74w44"]
 [ext_resource type="Script" uid="uid://fern5516kltw" path="res://ActiveGame/Levels/Components/bait.gd" id="6_pwo0v"]
+[ext_resource type="Resource" uid="uid://cpvc2icr5v1lt" path="res://ActiveGame/Levels/Components/Data/Species/species_catfish.tres" id="7_f8n4i"]
 
 [sub_resource type="Curve2D" id="Curve2D_7ghbd"]
 _data = {
@@ -20,15 +26,20 @@ shore_min_height = -96
 shore_min_x = -512
 shore_max_x = 512
 
-[node name="UI" type="CanvasLayer" parent="."]
+[node name="UI" type="CanvasLayer" parent="." node_paths=PackedStringArray("player")]
+script = ExtResource("2_k45wl")
+player = NodePath("../World/Shore/Player")
 
 [node name="TackleButton" type="Button" parent="UI"]
 custom_minimum_size = Vector2(128, 128)
-anchors_preset = 2
+anchors_preset = 3
+anchor_left = 1.0
 anchor_top = 1.0
+anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = -128.0
 offset_top = -128.0
-offset_right = 128.0
+grow_horizontal = 0
 grow_vertical = 0
 text = "Tackle Box"
 
@@ -54,6 +65,15 @@ grow_horizontal = 2
 grow_vertical = 0
 text = "Complete Chapter"
 
+[node name="LineOut" type="Label" parent="UI"]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -23.0
+offset_right = 40.0
+grow_vertical = 0
+text = "Line Out: XX"
+
 [node name="Content" type="Label" parent="."]
 visible = false
 anchors_preset = 8
@@ -73,18 +93,37 @@ text = "Chapter X: main level"
 
 [node name="Water" type="Polygon2D" parent="World"]
 color = Color(0.25098, 0.321569, 0.45098, 1)
-polygon = PackedVector2Array(1600, 0, 1600, -1600, -1600, -1600, -1600, 0)
+polygon = PackedVector2Array(800, 0, 800, -1000, -800, -1000, -800, 0)
+
+[node name="Nests" type="Node2D" parent="World/Water"]
+
+[node name="Nest" parent="World/Water/Nests" instance=ExtResource("3_rkp4k")]
+position = Vector2(611, -273)
+species = ExtResource("4_dj7fq")
+
+[node name="Nest2" parent="World/Water/Nests" instance=ExtResource("3_rkp4k")]
+position = Vector2(-413, -378)
+species = ExtResource("5_80omb")
+
+[node name="Nest3" parent="World/Water/Nests" instance=ExtResource("3_rkp4k")]
+position = Vector2(-167, -851)
+species = ExtResource("6_74w44")
+
+[node name="Nest4" parent="World/Water/Nests" instance=ExtResource("3_rkp4k")]
+position = Vector2(540, -534)
+species = ExtResource("7_f8n4i")
 
 [node name="Shore" type="Polygon2D" parent="World"]
 color = Color(0.505882, 0.580392, 0.278431, 1)
 polygon = PackedVector2Array(2591, 44, 2494, -125, 2285, -84, 1966, -167, 1523, -82, 1181, -201, 773, -130, 525, -185, 296, -126, -51, -199, -322, -144, -678, -218, -853, -162, -1334, -224, -1823, -128, -1946, 19)
 
-[node name="Player" type="Sprite2D" parent="World/Shore" node_paths=PackedStringArray("bait")]
+[node name="Player" type="Sprite2D" parent="World/Shore" node_paths=PackedStringArray("bait", "line")]
 position = Vector2(53, -145)
 texture = ExtResource("2_7ghbd")
 offset = Vector2(0, -64)
 script = ExtResource("3_3w5ji")
 bait = NodePath("../../Bait")
+line = NodePath("../../Line")
 
 [node name="Rod" type="Sprite2D" parent="World/Shore/Player"]
 position = Vector2(28, -64)
@@ -114,6 +153,19 @@ grow_vertical = 0
 max_value = 1.0
 step = 0.0
 
+[node name="InputMode" type="Label" parent="World/Shore/Player"]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -84.0
+offset_top = -151.0
+offset_right = -44.0
+offset_bottom = -128.0
+grow_horizontal = 2
+grow_vertical = 0
+
 [node name="PlayerSilhouette" type="Sprite2D" parent="World/Shore"]
 visible = false
 self_modulate = Color(1, 1, 1, 0.392157)
@@ -127,6 +179,11 @@ curve = SubResource("Curve2D_7ghbd")
 [node name="Camera2D" type="Camera2D" parent="World"]
 position = Vector2(0, -512)
 
+[node name="Line" type="Line2D" parent="World"]
+visible = false
+points = PackedVector2Array(0, 0, 0, 0)
+width = 1.0
+
 [node name="Bait" type="CharacterBody2D" parent="World"]
 motion_mode = 1
 script = ExtResource("6_pwo0v")
@@ -134,4 +191,44 @@ script = ExtResource("6_pwo0v")
 [node name="Sprite2D" type="Sprite2D" parent="World/Bait"]
 texture = ExtResource("5_mwekb")
 
+[node name="Mode" type="Label" parent="World/Bait"]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -24.5
+offset_right = 24.5
+offset_bottom = 23.0
+grow_horizontal = 2
+text = "MODE"
+
+[node name="BiteStatus" type="Label" parent="World/Bait"]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_top = 24.0
+offset_right = 20.0
+offset_bottom = 47.0
+grow_horizontal = 2
+text = "BITE_STATUS"
+
+[node name="BiteProbs" type="Label" parent="World/Bait"]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_top = 48.0
+offset_right = 20.0
+offset_bottom = 71.0
+grow_horizontal = 2
+text = "{x: 0}"
+
+[node name="InitialTimer" type="Timer" parent="World/Bait"]
+wait_time = 3.0
+
+[node name="TickTimer" type="Timer" parent="World/Bait"]
+
 [connection signal="pressed" from="UI/Objectives/CompleteButton" to="." method="_on_complete_button_pressed"]
+[connection signal="end_cast" from="World/Bait" to="World/Shore/Player" method="_on_bait_end_cast"]
+[connection signal="timeout" from="World/Bait/InitialTimer" to="World/Bait" method="_on_initial_timer_timeout"]
+[connection signal="timeout" from="World/Bait/TickTimer" to="World/Bait" method="_on_tick_timer_timeout"]

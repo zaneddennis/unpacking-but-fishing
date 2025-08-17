@@ -35,8 +35,30 @@ func _process(delta: float) -> void:
 func ProcessBait():
 	if player.input_mode == Player.INPUT_MODE.PRECAST:
 		$World/Bait.global_position = $World/Shore/Player/Rod/RodEndMarker.global_position
+	
+	if $World/Bait.mode == Bait.MODE.WATER:
+		$World/Bait.bite_probs = CalcBiteProbsBASELINE()
 
 
+func CalcBiteProbsBASELINE() -> Dictionary[Species, float]:
+	return {
+		preload("res://ActiveGame/Levels/Components/Data/Species/species_bluegill.tres"): 0.25,  # bites per second
+		preload("res://ActiveGame/Levels/Components/Data/Species/species_largemouth.tres"): 0.25
+	}
+
+# sub of probabilities must be <1
+func CalcBiteProbs() -> Dictionary[Species, float]:
+	var result: Dictionary[Species, float] = {}
+	
+	var bait: Bait = $World/Bait
+	for nest: Nest in $World/Water/Nests.get_children():
+		var dist = bait.global_position.distance_to(nest.global_position)
+		result[nest.species] = dist
+	
+	return result
+
+
+# TODO: move to UI Manager
 func _on_complete_button_pressed() -> void:
 	Globals.game_status["chapter"] = chapter + 1
 	FileUtil.SaveSaveData(Globals.game_status)

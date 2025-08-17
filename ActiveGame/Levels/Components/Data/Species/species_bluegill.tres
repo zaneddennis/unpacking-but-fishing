@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="Species" load_steps=2 format=3 uid="uid://b54tietd6afiw"]
+
+[ext_resource type="Script" uid="uid://dbygtsgli5uea" path="res://ActiveGame/Levels/Components/Data/Species/species.gd" id="1_u8of5"]
+
+[resource]
+script = ExtResource("1_u8of5")
+name = "Bluegill"
+metadata/_custom_type_script = "uid://dbygtsgli5uea"

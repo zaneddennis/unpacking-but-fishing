@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="Species" load_steps=2 format=3 uid="uid://cg5pw4jtfnjil"]
+
+[ext_resource type="Script" uid="uid://dbygtsgli5uea" path="res://ActiveGame/Levels/Components/Data/Species/species.gd" id="1_fydp2"]
+
+[resource]
+script = ExtResource("1_fydp2")
+name = "Black Crappie"
+metadata/_custom_type_script = "uid://dbygtsgli5uea"
